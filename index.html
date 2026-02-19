@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reaproveitamento de bobinas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-shell">
+        <section id="Menu" class="screen">
+            <header class="main-header">
+                <div class="brand">
+                    <span class="logo-dot"></span>
+                    <div class="brand-text">
+                        <small>ESTAMPARIA SJC</small>
+                        <strong>Caio Pereira</strong>
+                    </div>
+                </div>
+                <div class="user-profile"><span class="user-initials">CP</span></div>
+            </header>
+
+            <main class="dashboard-main">
+                <div class="welcome-text">
+                    <h1>Gestão da <br><strong>Estamparia</strong></h1>
+                </div>
+
+                <nav class="nav-grid">
+                    <button class="menu-card" onclick="navegar('CadBobina')">
+                        <div class="icon-box">📦</div>
+                        <div class="card-desc"><strong>Recebimento</strong><small>Estoque de Bobinas</small></div>
+                    </button>
+                    <button class="menu-card" onclick="navegar('BlankingLine')">
+                        <div class="icon-box">✂️</div>
+                        <div class="card-desc"><strong>Blanking</strong><small>Gerar Lotes</small></div>
+                    </button>
+                    <button class="menu-card" onclick="navegar('Tesoura')">
+                        <div class="icon-box">📐</div>
+                        <div class="card-desc"><strong>Tesoura</strong><small>Fila de Corte</small></div>
+                        <span id="badge-t" class="nav-badge">0</span>
+                    </button>
+                    <button class="menu-card" onclick="navegar('Prensa')">
+                        <div class="icon-box">⚙️</div>
+                        <div class="card-desc"><strong>Prensa</strong><small>Estamparia</small></div>
+                        <span id="badge-p" class="nav-badge">0</span>
+                    </button>
+                    <button class="menu-card" onclick="navegar('Desperdicio')">
+                        <div class="icon-box" style="background: #fee2e2; color: #ef4444;">📉</div>
+                        <div class="card-desc"><strong>Desperdício</strong><small>Análise de Perdas</small></div>
+                    </button>
+                    <button class="menu-card" onclick="navegar('Estoque')">
+                        <div class="icon-box" style="background: #dcfce7; color: #10b981;">📊</div>
+                        <div class="card-desc"><strong>Inventário</strong><small>Estoque Final</small></div>
+                    </button>
+                </nav>
+            </main>
+        </section>
+
+        <section id="CadBobina" class="screen hidden">
+            <div class="screen-header">
+                <button class="btn-circle" onclick="navegar('Menu')">❮</button>
+                <h2>Recebimento de Bobinas</h2>
+            </div>
+            <div class="form-card">
+                <input type="hidden" id="edit-bobina-index" value="-1">
+                <div class="input-field"><label>Fornecedor</label><input type="text" id="f-forn" placeholder="Ex: ArcelorMittal"></div>
+                <div class="input-field"><label>Peso Total (kg)</label><input type="number" id="f-peso" placeholder="Ex: 5000"></div>
+                <div class="split-buttons">
+                    <button class="btn-fill" id="btn-save-bobina" onclick="actionSalvarBobina()">Salvar Bobina</button>
+                    <button class="btn-ghost hidden" id="btn-cancel-bobina" onclick="limparFormBobina()">Cancelar</button>
+                </div>
+            </div>
+            <div class="list-wrapper">
+                <h3>Estoque Atual de Bobinas</h3>
+                <div id="list-bobinas" class="scroll-v"></div>
+            </div>
+        </section>
+
+        <section id="BlankingLine" class="screen hidden">
+            <div class="screen-header">
+                <button class="btn-circle" onclick="navegar('Menu')">❮</button>
+                <h2>Blanking & Lotes</h2>
+            </div>
+            <div class="form-card">
+                <div class="input-field"><label>Bobina Origem</label><select id="sel-bobina-origem"></select></div>
+                <div class="input-field"><label>Modelo da Peça</label><input type="text" id="f-peca" placeholder="Ex: Capô Dianteiro"></div>
+                <div class="input-field"><label>Peso de 1 Blank (kg)</label><input type="number" step="0.01" id="f-peso-blank" placeholder="Ex: 12.5"></div>
+                <div class="input-field"><label>Qtd Real Produzida (Blanks)</label><input type="number" id="f-qtd" placeholder="Qtd Física"></div>
+                
+                <p class="fluxo-title" style="margin-top:10px; font-size:11px; font-weight:bold; color:#64748b;">DESTINO DO LOTE:</p>
+                <div class="split-buttons">
+                    <button class="btn-ghost" onclick="actionGerarLote('Tesoura')">P/ Tesoura</button>
+                    <button class="btn-fill" onclick="actionGerarLote('Prensa')">Direto Prensa</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="Tesoura" class="screen hidden">
+            <div class="screen-header"><button class="btn-circle" onclick="navegar('Menu')">❮</button><h2>Fila: Tesoura</h2></div>
+            <div id="queue-tesoura" class="queue-flow"></div>
+        </section>
+
+        <section id="Prensa" class="screen hidden">
+            <div class="screen-header"><button class="btn-circle" onclick="navegar('Menu')">❮</button><h2>Fila: Prensa</h2></div>
+            <div id="queue-prensa" class="queue-flow"></div>
+        </section>
+
+        <section id="Desperdicio" class="screen hidden">
+            <div class="screen-header"><button class="btn-circle" onclick="navegar('Menu')">❮</button><h2>Gestão de Desperdício</h2></div>
+            <div class="dashboard-stats">
+                <div class="stat-item" style="border-bottom-color: var(--danger)">
+                    <small>TOTAL PEÇAS PERDIDAS</small>
+                    <strong id="dash-waste-count" style="color: var(--danger)">0</strong>
+                </div>
+            </div>
+            <div class="list-wrapper">
+                <h3>Relatório de Perdas por Etapa</h3>
+                <div id="view-waste-list" class="scroll-v"></div>
+            </div>
+        </section>
+
+        <section id="Estoque" class="screen hidden">
+            <div class="screen-header"><button class="btn-circle" onclick="navegar('Menu')">❮</button><h2>Inventário Final</h2></div>
+            <div class="dashboard-stats">
+                <div class="stat-item green">
+                    <small>PEÇAS APROVADAS</small>
+                    <strong id="dash-final-count">0</strong>
+                </div>
+                <div class="stat-item">
+                    <small>BOBINAS ATIVAS</small>
+                    <strong id="dash-bob-count">0</strong>
+                </div>
+            </div>
+            <div class="list-wrapper">
+                <h3>Estoque de Peças (Expedição)</h3>
+                <div id="view-estoque-blanks" class="scroll-v"></div>
+            </div>
+        </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

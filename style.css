@@ -1,0 +1,112 @@
+:root {
+    /* Dimensões mínimas baseadas na sua lógica */
+    --min-screen-width: 1024px;
+    --min-screen-height: 768px;
+    
+    /* Paleta de Cores Clean */
+    --bg-main: #f8fafc; --white: #ffffff; --primary: #0284c7; --text-dark: #0f172a;
+    --text-light: #64748b; --border: #e2e8f0; --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+/* 1. Ajuste do Body para permitir tela cheia e scroll apenas se a tela for muito pequena */
+body { 
+    background: var(--bg-main); 
+    display: flex; 
+    justify-content: flex-start; /* Alinha ao topo/esquerda em vez de centralizar */
+    align-items: flex-start; 
+    min-height: 100vh; 
+    overflow: auto; /* Substitui o hidden para permitir barra de rolagem se a tela for menor que o mínimo */
+    color: var(--text-dark); 
+}
+
+/* 2. O Shell agora é responsivo, aplicando a matemática do Power Apps */
+#app-shell {
+    /* Tradução de Max(App.Width; App.MinScreenWidth) */
+    width: max(100vw, var(--min-screen-width));
+    height: max(100vh, var(--min-screen-height));
+    
+    background: var(--bg-main); 
+    display: flex; 
+    flex-direction: column;
+    position: relative; 
+    
+    /* Removendo as bordas e formato de celular */
+    border-radius: 0; 
+    border: none;
+    box-shadow: none; 
+}
+
+.screen { padding: 40px; height: 100%; display: flex; flex-direction: column; animation: fadeIn 0.3s ease; }
+.hidden { display: none; }
+
+.main-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo-dot { width: 14px; height: 14px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 10px var(--primary); }
+.brand-text strong { display: block; font-size: 16px; letter-spacing: 0.5px; }
+.brand-text small { font-size: 11px; font-weight: 800; color: var(--text-light); }
+.user-initials { background: var(--border); color: var(--text-dark); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; }
+
+.welcome-text h1 { font-size: 30px; font-weight: 400; color: var(--text-dark); margin-bottom: 30px; }
+.welcome-text strong { font-weight: 800; color: var(--primary); font-size: 45px; line-height: 1.1; }
+
+/* 3. Grid Automático: Se ajusta sozinho ao tamanho do monitor */
+.nav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+.menu-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 25px; text-align: left; cursor: pointer; position: relative; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+.menu-card:hover { transform: translateY(-3px); box-shadow: 0 10px 15px rgba(0,0,0,0.05); }
+.menu-card:active { transform: scale(0.98); }
+.icon-box { background: #f1f5f9; width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 15px; }
+.card-desc strong { display: block; font-size: 16px; margin-bottom: 4px; }
+.card-desc small { font-size: 12px; color: var(--text-light); }
+.nav-badge { position: absolute; top: 20px; right: 20px; background: var(--danger); color: white; font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 20px; }
+
+.screen-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+.btn-circle { width: 45px; height: 45px; border-radius: 50%; border: 1px solid var(--border); background: white; cursor: pointer; color: var(--primary); font-weight: bold; transition: 0.2s; }
+.btn-circle:hover { background: #f1f5f9; }
+
+/* 4. Limite de largura no formulário para não esticar em monitores Ultrawide */
+.form-card { max-width: 800px; background: var(--white); padding: 30px; border-radius: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 20px; border: 1px solid var(--border); }
+
+.input-field { margin-bottom: 15px; }
+.input-field label { font-size: 11px; font-weight: 800; color: var(--text-light); margin-bottom: 6px; display: block; text-transform: uppercase; }
+input, select { width: 100%; padding: 15px; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; font-size: 15px; outline: none; transition: border 0.2s; }
+input:focus { border-color: var(--primary); }
+
+.split-buttons { display: flex; gap: 15px; margin-top: 20px; }
+.btn-fill { flex: 1; background: var(--primary); color: #fff; border: none; padding: 16px; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 14px; transition: 0.2s; }
+.btn-fill:hover { background: #026bb0; }
+.btn-ghost { flex: 1; padding: 16px; border-radius: 12px; border: 2px solid var(--primary); color: var(--primary); font-weight: 700; background: transparent; cursor: pointer; font-size: 14px; transition: 0.2s; }
+.btn-ghost:hover { background: #f0f8ff; }
+
+/* Data Cards formatados como uma "tabela" moderna */
+.data-card { display: flex; justify-content: space-between; align-items: center; background: var(--white); padding: 20px; border-radius: 16px; margin-bottom: 12px; border: 1px solid var(--border); position: relative; }
+.data-card-info { flex-grow: 1; }
+.data-card h4 { font-size: 16px; color: var(--text-dark); margin-bottom: 6px; }
+.data-card p { font-size: 13px; color: var(--text-light); margin-bottom: 10px; }
+.card-actions { display: flex; gap: 10px; align-items: center; }
+
+.btn-sm { font-size: 12px; font-weight: bold; padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer; }
+.btn-edit { background: #fef3c7; color: #92400e; }
+.btn-del { background: #fee2e2; color: #991b1b; }
+
+.work-input-group { background: #f1f5f9; padding: 15px; border-radius: 10px; margin-bottom: 10px; display: flex; gap: 10px; align-items: center; }
+.work-input-group input { margin-bottom: 0; padding: 12px; font-size: 13px; }
+
+/* Ajuste do Dashboard para telas grandes */
+.dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
+.stat-item { background: var(--white); padding: 25px; border-radius: 16px; text-align: left; border-bottom: 4px solid var(--primary); border-top: 1px solid var(--border); border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+.stat-item.green { border-bottom-color: var(--success); }
+.stat-item strong { display: block; font-size: 36px; color: var(--text-dark); margin-top: 10px; }
+.stat-item small { color: var(--text-light); font-weight: 800; font-size: 12px; text-transform: uppercase; }
+
+.list-wrapper h3 { font-size: 18px; margin-bottom: 15px; color: var(--text-dark); border-bottom: 2px solid var(--border); padding-bottom: 10px; }
+.scroll-v { flex-grow: 1; overflow-y: auto; padding-right: 15px; }
+
+.queue-flow { flex-grow: 1; overflow-y: auto; padding-bottom: 20px; }
+
+.tag-waste { background: #fee2e2; color: #ef4444; font-size: 11px; padding: 4px 10px; border-radius: 6px; font-weight: bold; display: inline-block; margin-bottom: 8px; }
+.tag-step { background: #e0f2fe; color: #0284c7; font-size: 11px; padding: 4px 10px; border-radius: 6px; font-weight: bold; display: inline-block; margin-bottom: 8px; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
